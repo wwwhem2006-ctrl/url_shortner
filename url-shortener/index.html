@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ Smart URL Shortener</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <!-- This div is shown when user visits the root domain (e.g., your-site.web.app/) -->
+  <div id="homePage">
+    <div class="glass-card">
+      <h1>🔗 Shorten</h1>
+      <p class="subtitle">Paste your long URL and get a clean, short link.</p>
+
+      <div class="input-group">
+        <input type="text" id="urlInput" placeholder="https://my-long-website.com/..." spellcheck="false">
+        <button id="shortenBtn" onclick="shorten()">
+          <span id="btnText">Shorten</span>
+          <span id="btnSpinner" style="display: none;"><div class="spinner"></div></span>
+        </button>
+      </div>
+
+      <div class="error-msg" id="errorMsg">⚠️ Please enter a valid URL.</div>
+
+      <div class="result-box" id="resultBox">
+        <a href="#" id="shortLink" target="_blank">short.url/abc123</a>
+        <button class="copy-btn" onclick="copyToClipboard()">📋 Copy</button>
+      </div>
+
+      <div class="footer-note">Your link is saved in the cloud. Share it anywhere.</div>
+    </div>
+  </div>
+
+  <!-- This div is hidden by default. It shows "Redirecting..." or "Link not found" -->
+  <div id="redirectPage" style="display: none; text-align: center; color: #fff; padding: 50px; font-size: 24px;">
+    <div id="redirectStatus">⏳ Redirecting...</div>
+  </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<!-- Your Main JavaScript -->
+<script src="app.js"></script>
+</body>
+</html>
